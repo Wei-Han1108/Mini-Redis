@@ -1,0 +1,489 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+	  {
+		"label": "build main",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "main.cpp",
+		  "kv.cpp",
+		  "server.cpp",
+		  "consistent_hash.cpp",
+		  "node_state.cpp",
+		  "replication.cpp",
+		  "replication_sender.cpp",
+		  "replication_catchup.cpp",
+		  "resp.cpp",
+		  "heartbeat.cpp",
+		  "election.cpp",
+		  "read_repair.cpp",
+		  "utils.cpp",
+		  "meta_client.cpp",
+		  "-o",
+		  "main"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		},
+		"group": {
+		  "kind": "build",
+		  "isDefault": true
+		}
+	  },
+  
+	  {
+		"label": "run main",
+		"type": "shell",
+		"command": "./main",
+		"dependsOn": ["build main"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "build kv_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "kv_test.cpp",
+		  "kv.cpp",
+		  "utils.cpp",
+		  "-o",
+		  "kv_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run kv_test",
+		"type": "shell",
+		"command": "./kv_test",
+		"dependsOn": ["build kv_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build tcp_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "tcp_test.cpp",
+		  "-o",
+		  "tcp_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run tcp_test",
+		"type": "shell",
+		"command": "./tcp_test",
+		"dependsOn": ["build tcp_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build resp_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "resp_test.cpp",
+		  "-o",
+		  "resp_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run resp_test",
+		"type": "shell",
+		"command": "./resp_test",
+		"dependsOn": ["build resp_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build ring_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "ring_test.cpp",
+		  "consistent_hash.cpp",
+		  "-o",
+		  "ring_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run ring_test",
+		"type": "shell",
+		"command": "./ring_test",
+		"dependsOn": ["build ring_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build cluster_route_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "cluster_route_test.cpp",
+		  "consistent_hash.cpp",
+		  "-o",
+		  "cluster_route_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run cluster_route_test",
+		"type": "shell",
+		"command": "./cluster_route_test",
+		"dependsOn": ["build cluster_route_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build cluster_test",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "cluster_test.cpp",
+		  "consistent_hash.cpp",
+		  "-o",
+		  "cluster_test"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run cluster_test",
+		"type": "shell",
+		"command": "./cluster_test",
+		"dependsOn": ["build cluster_test"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build test_kv_lww",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "kv.cpp",
+		  "test_kv_lww.cpp",
+		  "-o",
+		  "test_kv_lww"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run test_kv_lww",
+		"type": "shell",
+		"command": "./test_kv_lww",
+		"dependsOn": ["build test_kv_lwwt"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build test_read_repair",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "read_repair.cpp",
+		  "test_read_repair.cpp",
+		  "-o",
+		  "test_read_repair"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  {
+		"label": "run test_read_repair",
+		"type": "shell",
+		"command": "./test_read_repair",
+		"dependsOn": ["build test_read_repairt"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+	  {
+		"label": "build-bench",
+		"type": "shell",
+		"command": "g++",
+		"args": [
+		  "-std=c++20",
+		  "-O3",
+		  "-march=native",
+		  "bench_lww.cpp",
+		  "read_repair.cpp",
+		  "resp.cpp",
+		  "-o",
+		  "bench_lww"
+		],
+		"group": "build",
+		"problemMatcher": ["$gcc"]
+	  },
+	  {
+		"label": "run-bench",
+		"type": "shell",
+		"command": "./bench_lww",
+		"dependsOn": ["build-bench"]
+	  },
+	  {
+		"label": "perf-bench",
+		"type": "shell",
+		"command": "perf stat -e cycles,instructions,cache-misses ./bench_lww",
+		"dependsOn": ["build-bench"]
+	  },
+	  // ==============================
+    // 🔨 BUILD: scalar
+    // ==============================
+    {
+		"label": "build main (scalar)",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "-DSCALAR_ONLY",
+		  "main.cpp",
+		  "kv.cpp",
+		  "server.cpp",
+		  "consistent_hash.cpp",
+		  "node_state.cpp",
+		  "replication.cpp",
+		  "replication_sender.cpp",
+		  "replication_catchup.cpp",
+		  "resp.cpp",
+		  "heartbeat.cpp",
+		  "election.cpp",
+		  "read_repair.cpp",
+		  "utils.cpp",
+		  "meta_client.cpp",
+		  "-o",
+		  "main"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		},
+		"group": {
+		  "kind": "build",
+		  "isDefault": true
+		}
+	  },
+  
+	  // ==============================
+	  // 🔨 BUILD: SIMD (AVX2)
+	  // ==============================
+	  {
+		"label": "build main (simd)",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O3",
+		  "-mavx2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "-DUSE_SIMD",
+		  "main.cpp",
+		  "kv.cpp",
+		  "server.cpp",
+		  "consistent_hash.cpp",
+		  "node_state.cpp",
+		  "replication.cpp",
+		  "replication_sender.cpp",
+		  "replication_catchup.cpp",
+		  "resp.cpp",
+		  "heartbeat.cpp",
+		  "election.cpp",
+		  "read_repair.cpp",
+		  "utils.cpp",
+		  "meta_client.cpp",
+		  "-o",
+		  "main"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  // ==============================
+	  // 🔨 BUILD: SIMD + SoA
+	  // ==============================
+	  {
+		"label": "build main (simd_soa)",
+		"type": "cppbuild",
+		"command": "/usr/bin/g++",
+		"args": [
+		  "-std=c++20",
+		  "-O3",
+		  "-mavx2",
+		  "-pthread",
+		  "-fdiagnostics-color=always",
+		  "-Wall",
+		  "-Wextra",
+		  "-g",
+		  "-DUSE_SIMD",
+		  "-DUSE_SOA",
+		  "main.cpp",
+		  "kv.cpp",
+		  "server.cpp",
+		  "consistent_hash.cpp",
+		  "node_state.cpp",
+		  "replication.cpp",
+		  "replication_sender.cpp",
+		  "replication_catchup.cpp",
+		  "resp.cpp",
+		  "heartbeat.cpp",
+		  "election.cpp",
+		  "read_repair.cpp",
+		  "utils.cpp",
+		  "meta_client.cpp",
+		  "-o",
+		  "main"
+		],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  // ==============================
+	  // ▶️ RUN: single node
+	  // ==============================
+	  {
+		"label": "run single node",
+		"type": "shell",
+		"command": "./main 6379 127.0.0.1:6379",
+		"dependsOn": ["build main (scalar)"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  // ==============================
+	  // ▶️ RUN: 3-node cluster
+	  // ==============================
+	  {
+		"label": "run cluster (3 nodes)",
+		"type": "shell",
+		"command": "bash ./scripts/run_cluster.sh",
+		"dependsOn": ["build main (scalar)"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  },
+  
+	  // ==============================
+	  // 📊 BENCHMARK
+	  // ==============================
+	  {
+		"label": "benchmark read repair",
+		"type": "shell",
+		"command": "bash ./benchmark_read_repair.sh",
+		"dependsOn": ["build main (simd_soa)"],
+		"options": {
+		  "cwd": "${workspaceFolder}"
+		}
+	  }
+	]
+  }
+  
